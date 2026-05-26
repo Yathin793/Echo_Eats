@@ -4,13 +4,12 @@ import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDcR0n1_giJmXQg97fFI-QemSYC1HN0NWY",
-  authDomain: "echo--eats.firebaseapp.com",
-  projectId: "echo--eats",
-  storageBucket: "echo--eats.firebasestorage.app",
-  messagingSenderId: "161502213880",
-  appId: "1:161502213880:web:c02174ad08f5f3633ced0d",
-  measurementId: "G-9HEB53H8FC"
+  apiKey: "AIzaSyDmmMOyVDotZpUjNWpOPC6OVxOQNhbtdxY",
+  authDomain: "echo--eats-63cd4.firebaseapp.com",
+  projectId: "echo--eats-63cd4",
+  storageBucket: "echo--eats-63cd4.firebasestorage.app",
+  messagingSenderId: "214988341764",
+  appId: "1:214988341764:web:80bce33c01728896d76b51"
 };
 
 const app = initializeApp(firebaseConfig);
