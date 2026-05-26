@@ -23,7 +23,7 @@ const OrdersPage = () => {
 
     const fetchOrders = async () => {
         try {
-            const resp = await fetch(`http://localhost:3000/user-orders/${user.user_id}/`)
+            const resp = await fetch(`/user-orders/${user.user_id}/`)
             if (!resp.ok) throw new Error(`Server error ${resp.status}`)
             const data = await resp.json()
             // Sort newest first (the backend already does this, but be safe)

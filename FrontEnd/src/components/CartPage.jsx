@@ -37,7 +37,7 @@ const CartPage = () => {
 
     // ── Shared: save order to Django after payment ────────────────────────────
     const saveOrder = async (paymentMethod, paymentId = null) => {
-        const resp = await fetch('http://localhost:3000/create-order/', {
+        const resp = await fetch('/create-order/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -116,7 +116,7 @@ const CartPage = () => {
                 })
             }
 
-            const resp = await fetch('http://localhost:3000/create-order/', {
+            const resp = await fetch('/create-order/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user.user_id, amount: total, items: cartItems, paymentMethod: 'CARD' })
@@ -134,7 +134,7 @@ const CartPage = () => {
                 order_id: orderData.razorpayOrderId,
                 handler: async (response) => {
                     try {
-                        await fetch('http://localhost:3000/verify-payment/', {
+                        await fetch('/verify-payment/', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({

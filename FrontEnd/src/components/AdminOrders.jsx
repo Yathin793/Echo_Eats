@@ -28,7 +28,7 @@ const AdminOrders = () => {
 
     const fetchOrders = useCallback(async () => {
         try {
-            const resp = await fetch('http://localhost:3000/all-orders/')
+            const resp = await fetch('/all-orders/')
             if (!resp.ok) throw new Error(`Server error ${resp.status}`)
             const data = await resp.json()
             setOrders(Array.isArray(data) ? data : [])
@@ -51,7 +51,7 @@ const AdminOrders = () => {
     const updateStatus = async (orderId, newStatus) => {
         setUpdating(prev => ({ ...prev, [orderId]: true }))
         try {
-            const resp = await fetch(`http://localhost:3000/update-order-status/${orderId}/`, {
+            const resp = await fetch(`/update-order-status/${orderId}/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
